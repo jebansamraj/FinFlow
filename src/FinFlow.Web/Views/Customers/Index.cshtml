@@ -1,0 +1,33 @@
+@model IReadOnlyList<Customer>
+@{
+    ViewData["Title"] = "Customers";
+    var selectedStatus = ViewBag.Status as CustomerStatus?;
+}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+ <div><div class="eyebrow">OVERVIEW / CUSTOMER OPERATIONS</div><h1 class="page-title">Customers<span>.</span></h1><p class="subtext">Manage onboarding records and review customer status.</p></div>
+ <a class="btn btn-primary px-4" asp-action="Create">+ New customer</a>
+</div>
+<div class="stat-grid mb-4">
+ <div class="stat-card"><small>TOTAL IN VIEW</small><strong>@Model.Count</strong></div>
+ <div class="stat-card"><small>SUBMITTED</small><strong>@Model.Count(x => x.Status == CustomerStatus.Submitted)</strong></div>
+ <div class="stat-card"><small>IN REVIEW</small><strong>@Model.Count(x => x.Status == CustomerStatus.InReview)</strong></div>
+ <div class="stat-card"><small>APPROVED</small><strong>@Model.Count(x => x.Status == CustomerStatus.Approved)</strong></div>
+</div>
+<form method="get" class="filter-panel row g-2 mb-3">
+ <div class="col-md-7"><input class="form-control" name="search" value="@ViewBag.Search" placeholder="Search name, email or identity reference..." /></div>
+ <div class="col-md-3"><select class="form-select" name="status"><option value="">All statuses</option>@foreach (var item in Enum.GetValues<CustomerStatus>()) { <option value="@item" selected="@(selectedStatus == item)">@item</option> }</select></div>
+ <div class="col-md-2 d-grid"><button class="btn btn-outline-primary">Filter</button></div>
+</form>
+<div class="table-shell table-responsive">
+<table class="table align-middle mb-0">
+ <thead><tr><th>Customer</th><th>Identity reference</th><th>Created</th><th>Status</th><th>Update status</th></tr></thead>
+ <tbody>
+ @if (Model.Count == 0) { <tr><td colspan="5" class="text-center py-5 text-secondary">No customer records found. Add your first demo customer.</td></tr> }
+ @foreach (var customer in Model) {
+ <tr><td><strong>@customer.FirstName @customer.LastName</strong><small class="d-block text-secondary">@customer.Email</small></td>
+ <td><code>@customer.IdentityReference</code></td><td>@customer.CreatedUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+ <td><span class="status status-@customer.Status.ToString().ToLowerInvariant()">@customer.Status</span></td>
+ <td><form asp-action="UpdateStatus" method="post" class="d-flex gap-2"><input type="hidden" name="id" value="@customer.Id" /><select class="form-select form-select-sm" name="status">@foreach (var item in Enum.GetValues<CustomerStatus>()) { <option value="@item" selected="@(customer.Status == item)">@item</option> }</select><button class="btn btn-sm btn-outline-primary">Save</button></form></td></tr>
+ }
+ </tbody>
+</table></div>
