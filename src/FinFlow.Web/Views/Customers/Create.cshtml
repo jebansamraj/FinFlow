@@ -1,0 +1,20 @@
+@model Customer
+@{
+    ViewData["Title"] = "New customer";
+}
+<div class="eyebrow">CUSTOMER OPERATIONS / NEW RECORD</div>
+<h1 class="page-title mb-2">Start onboarding<span>.</span></h1>
+<p class="subtext mb-4">Use fictional information only. This demo does not collect or verify real identity documents.</p>
+<div class="form-shell">
+ <form asp-action="Create" method="post">
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+  <div class="row g-3">
+   <div class="col-md-6"><label asp-for="FirstName" class="form-label">First name</label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger small"></span></div>
+   <div class="col-md-6"><label asp-for="LastName" class="form-label">Last name</label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger small"></span></div>
+   <div class="col-md-6"><label asp-for="Email" class="form-label">Email</label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+   <div class="col-md-6"><label asp-for="PhoneNumber" class="form-label">Phone number</label><input asp-for="PhoneNumber" class="form-control" /><span asp-validation-for="PhoneNumber" class="text-danger small"></span></div>
+   <div class="col-12"><label asp-for="IdentityReference" class="form-label">Demo identity reference</label><input asp-for="IdentityReference" class="form-control" placeholder="DEMO-CUST-001" /><span asp-validation-for="IdentityReference" class="text-danger small"></span><div class="form-text">Do not enter Aadhaar, PAN, passport numbers or any real personal identifier.</div></div>
+  </div>
+  <div class="d-flex gap-2 mt-4"><button class="btn btn-primary px-4">Create customer</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+ </form>
+</div>
